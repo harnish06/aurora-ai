@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurora AI Voice Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar glass-card">
+      <div>
+        <p class="eyebrow">OpenRouter voice workflow</p>
+        <h1 class="brand">Aurora — AI Voice Assistant</h1>
+      </div>
+      <div class="status-cluster">
+        <span id="speechStatus" class="status-chip status-muted">Speech: Idle</span>
+        <span id="aiStatus" class="status-chip status-muted">AI: Idle</span>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar glass-card">
+        <div class="panel-block">
+          <h2>Voice Controls</h2>
+          <p class="muted">Start to listen, Stop to pause, Send to ask the LLM, Speak to read the latest answer.</p>
+        </div>
+
+        <div class="panel-block">
+          <label class="field-label" for="voiceSelect">Voice</label>
+          <select id="voiceSelect"></select>
+
+          <label class="field-label" for="rate">Rate</label>
+          <input id="rate" type="range" min="0.7" max="1.4" step="0.1" value="1" />
+        </div>
+
+        <div class="button-stack">
+          <button id="startBtn" class="primary-btn icon-btn">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M8 5v14l11-7-11-7z"></path>
+              </svg>
+            </span>
+            <span class="btn-label">Start</span>
+          </button>
+          <button id="stopBtn" class="secondary-btn icon-btn">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <rect x="6" y="6" width="12" height="12" rx="1.5"></rect>
+              </svg>
+            </span>
+            <span class="btn-label">Stop</span>
+          </button>
+          <button id="newChatBtn" class="primary-btn">New Chat</button>
+          <button id="clearBtn" class="ghost-btn">Clear Current Chat</button>
+          <button id="clearAllBtn" class="ghost-btn">Clear All Chats</button>
+          <button id="historyBtn" class="ghost-btn">History</button>
+        </div>
+
+        <div class="mic-card">
+          <div id="micPulse" class="mic-pulse"></div>
+          <div id="listeningIndicator" class="muted">● Idle</div>
+        </div>
+
+        <p class="hint">OpenRouter model and key are read from <code>.env</code> on the backend.</p>
+      </aside>
+
+      <section class="chat-panel glass-card">
+        <div id="chat" class="chat" aria-live="polite"></div>
+        <div id="pager" class="pager" aria-hidden="false"></div>
+
+        <div class="composer">
+          <textarea id="input" placeholder="Speak or type your prompt..." rows="3"></textarea>
+          <div class="composer-actions">
+            <button id="sendBtn" class="primary-btn icon-btn">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M3 11.5 21 3l-5.2 18-4.1-7L3 11.5z"></path>
+                </svg>
+              </span>
+              <span class="btn-label">Send</span>
+            </button>
+            <button id="speakBtn" class="secondary-btn icon-btn">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M14.5 3.5a1.5 1.5 0 0 1 2.56 1.06v14.88a1.5 1.5 0 0 1-2.56 1.06L8 14H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h3l6.5-6.5z"></path>
+                  <path d="M19.2 8.2a1 1 0 0 1 1.4 0A5.5 5.5 0 0 1 22 12a5.5 5.5 0 0 1-1.4 3.8 1 1 0 0 1-1.5-1.3A3.5 3.5 0 0 0 20 12a3.5 3.5 0 0 0-.9-2.5 1 1 0 0 1 .1-1.3z"></path>
+                </svg>
+              </span>
+              <span class="btn-label">Speak</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="typingIndicator" class="typing-indicator"></div>
+      </section>
+    </section>
+
+    <!-- Chat History Modal -->
+    <div id="historyModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Chat History</h2>
+          <button id="closeHistoryBtn" class="close-btn">&times;</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
